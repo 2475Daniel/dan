@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A collection of our memories together with beautiful animations." />
+  <title>Our Memories</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #000000;
+      --bg-pink: #ff66b2;
+      --bg-red: #ff3366;
+      --font-primary: 'Roboto', sans-serif;
+      --font-secondary: 'Dancing Script', cursive;
+      --modal-bg: rgba(0, 0, 0, 0.85);
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    /* Animated multi-shade background */
+    body {
+      font-family: var(--font-primary);
+      background: linear-gradient(45deg, var(--bg-black), var(--bg-pink), var(--bg-red), var(--bg-pink));
+      background-size: 200% 200%;
+      animation: gradientShift 12s ease infinite;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    header {
+      padding: 20px;
+    }
+    header h1 {
+      font-family: var(--font-secondary);
+      font-size: 3.5em;
+      animation: fadeInDown 1.5s ease-out;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Image Gallery Styles */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex: 1;
+    }
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+    }
+    /* Center the very last image */
+    .gallery img:last-child {
+      grid-column: 1 / -1;
+      justify-self: center;
+      max-width: 300px;
+    }
+    /* Video Gallery Styles */
+    .video-gallery {
+      margin: 40px auto;
+      max-width: 1200px;
+      text-align: center;
+      padding: 20px;
+    }
+    .video-gallery h2 {
+      font-family: var(--font-secondary);
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+    .video-card {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 15px;
+      border-radius: 10px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .video-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    }
+    .video-card video {
+      width: 100%;
+      border-radius: 10px;
+    }
+    .video-caption {
+      margin-top: 10px;
+      font-size: 1em;
+      color: #fff;
+      font-family: var(--font-primary);
+    }
+    /* Back Button Styles */
+    .back-btn {
+      margin: 20px auto;
+      padding: 12px 24px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 5px;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .back-btn:hover {
+      background-color: rgba(255, 255, 255, 0.3);
+    }
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: var(--modal-bg);
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-content {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 10px;
+      animation: zoomIn 0.5s ease;
+      position: relative;
+    }
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 2em;
+      color: #fff;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    .modal-close:hover {
+      color: var(--bg-pink);
+    }
+    footer {
+      margin-top: 40px;
+      font-size: 1.5em;
+      font-family: var(--font-secondary);
+      padding-bottom: 20px;
+    }
+    footer p {
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Our Memories</h1>
+  </header>
+  
+  <!-- Image Gallery Section -->
+  <section class="gallery">
+    <!-- Replace these src values with your actual image filenames -->
+    <img src="photo7.jpg" alt="Memory 1" onclick="openModal(this)">
+    <img src="photo2.jpeg" alt="Memory 2" onclick="openModal(this)">
+    <img src="photo3.jpeg" alt="Memory 3" onclick="openModal(this)">
+    <img src="photo4.jpeg" alt="Memory 4" onclick="openModal(this)">
+    <img src="photo5.jpeg" alt="Memory 5" onclick="openModal(this)">
+    <img src="photo6.jpeg" alt="Memory 6" onclick="openModal(this)">
+    <img src="photo1.jpeg" alt="Memory 7" onclick="openModal(this)">
+    <img src="photo8.jpg" alt="Memory 8" onclick="openModal(this)">
+    <img src="photo9.jpg" alt="Memory 9" onclick="openModal(this)">
+  </section>
+  
+  <!-- Video Gallery Section -->
+  <section class="video-gallery">
+    <h2>Our Special Moments</h2>
+    <div class="video-grid">
+      <div class="video-card">
+        <video controls>
+          <source src="vid1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="vid2.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="vid3.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="vid4.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="vid5.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="video-card">
+        <video controls>
+          <source src="vid6.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Back Button -->
+  <button class="back-btn" onclick="goBack()">Back</button>
+  
+  <!-- Modal for Enlarged Image -->
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <span class="modal-close" onclick="closeModal(event)">&times;</span>
+    <div class="modal-content">
+      <img id="modal-img" src="" alt="Expanded Memory">
+    </div>
+  </div>
+  
+  <footer>
+    <p>I love you</p>
+  </footer>
+  
+  <!-- Fading Black Overlay at the End -->
+  <div class="fade-overlay"></div>
+  
+  <script>
+    // Open modal with clicked image
+    function openModal(imgElement) {
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modal-img');
+      modal.style.display = 'flex';
+      modalImg.src = imgElement.src;
+    }
+    // Close modal when clicking on background or close button
+    function closeModal(e) {
+      if (e.target.classList.contains('modal') || e.target.classList.contains('modal-close')) {
+        document.getElementById('modal').style.display = 'none';
+      }
+    }
+    // Back button functionality
+    function goBack() {
+      window.history.back();
+    }
+    // Set full volume for all videos
+    document.addEventListener("DOMContentLoaded", function() {
+      document.querySelectorAll('video').forEach(video => {
+        video.volume = 1.0;
+        // Ensure the video is not muted
+        video.muted = false;
+      });
+    });
+  </script>
+</body>
+</html>
