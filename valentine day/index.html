@@ -5,28 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="A collection of our memories together with beautiful animations." />
   <title>Our Memories</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Raleway:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-black: #000000;
+      --bg-black: #0a0510;
       --bg-pink: #ff66b2;
       --bg-red: #ff3366;
-      --font-primary: 'Roboto', sans-serif;
+      --glass: rgba(255, 255, 255, 0.12);
+      --font-primary: 'Raleway', sans-serif;
       --font-secondary: 'Dancing Script', cursive;
       --modal-bg: rgba(0, 0, 0, 0.85);
     }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    /* Animated multi-shade background */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--font-primary);
-      background: linear-gradient(45deg, var(--bg-black), var(--bg-pink), var(--bg-red), var(--bg-pink));
-      background-size: 200% 200%;
-      animation: gradientShift 12s ease infinite;
+      background: radial-gradient(circle at 10% 20%, rgba(255,102,178,0.22), transparent 25%),
+                  radial-gradient(circle at 70% 10%, rgba(255,51,102,0.25), transparent 28%),
+                  linear-gradient(120deg, #0f0717, #1a0c24 40%, #2a0f2b);
       color: #fff;
       text-align: center;
       overflow-x: hidden;
@@ -34,30 +29,88 @@
       display: flex;
       flex-direction: column;
     }
-    @keyframes gradientShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
     header {
-      padding: 20px;
+      padding: 40px 20px 10px;
+      position: relative;
     }
     header h1 {
       font-family: var(--font-secondary);
-      font-size: 3.5em;
+      font-size: clamp(3rem, 6vw, 4.2rem);
       animation: fadeInDown 1.5s ease-out;
-      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+      text-shadow: 0 10px 40px rgba(0,0,0,0.6);
+    }
+    header p {
+      margin-top: 10px;
+      color: #ffe6f4;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+      animation: fadeInDown 1.8s ease-out;
+    }
+    .floating-decor {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle 6px at 20% 30%, rgba(255,255,255,0.24), transparent),
+        radial-gradient(circle 8px at 80% 20%, rgba(255, 102, 178,0.4), transparent),
+        radial-gradient(circle 5px at 60% 80%, rgba(255,51,102,0.35), transparent);
+      animation: twirl 16s ease-in-out infinite;
+      opacity: 0.5;
+    }
+    @keyframes twirl {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px) scale(1.02); }
+      100% { transform: translateY(4px); }
     }
     @keyframes fadeInDown {
       from { opacity: 0; transform: translateY(-30px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    /* Image Gallery Styles */
+    .hero-card {
+      max-width: 960px;
+      margin: 0 auto 30px;
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.35);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      align-items: center;
+      gap: 20px;
+    }
+    .hero-card .title {
+      font-family: var(--font-secondary);
+      font-size: 2.2rem;
+      color: #ffdff1;
+      text-align: left;
+    }
+    .hero-card .blurb {
+      text-align: left;
+      color: #fceaf6;
+      line-height: 1.6;
+      font-size: 1.05rem;
+    }
+    .hero-card .cta {
+      justify-self: center;
+      padding: 12px 28px;
+      background: linear-gradient(120deg, #ff9ac6, #ff4d79);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(255,126,182,0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hero-card .cta:hover { transform: translateY(-3px) scale(1.02); }
     .gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      padding: 30px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      padding: 24px;
       max-width: 1200px;
       margin: 0 auto;
       flex: 1;
@@ -66,74 +119,74 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 16px;
       cursor: pointer;
       transition: transform 0.4s ease, box-shadow 0.4s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.12);
     }
     .gallery img:hover {
-      transform: scale(1.05);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.45);
     }
-    /* Center the very last image */
     .gallery img:last-child {
       grid-column: 1 / -1;
       justify-self: center;
-      max-width: 300px;
+      max-width: 320px;
     }
-    /* Video Gallery Styles */
     .video-gallery {
-      margin: 40px auto;
+      margin: 40px auto 30px;
       max-width: 1200px;
       text-align: center;
-      padding: 20px;
+      padding: 0 20px;
     }
     .video-gallery h2 {
       font-family: var(--font-secondary);
-      font-size: 2.5em;
-      margin-bottom: 20px;
-      color: #fff;
+      font-size: 2.4em;
+      margin-bottom: 12px;
+      color: #ffe1f0;
+    }
+    .video-gallery p {
+      color: #f8e6f3;
+      margin-bottom: 24px;
     }
     .video-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 30px;
+      gap: 22px;
     }
     .video-card {
-      background: rgba(255, 255, 255, 0.1);
-      padding: 15px;
-      border-radius: 10px;
+      background: var(--glass);
+      padding: 14px;
+      border-radius: 14px;
       transition: transform 0.3s, box-shadow 0.3s;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
     }
     .video-card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.45);
     }
-    .video-card video {
-      width: 100%;
-      border-radius: 10px;
-    }
+    .video-card video { width: 100%; border-radius: 10px; }
     .video-caption {
       margin-top: 10px;
       font-size: 1em;
       color: #fff;
       font-family: var(--font-primary);
     }
-    /* Back Button Styles */
     .back-btn {
-      margin: 20px auto;
+      margin: 24px auto 34px;
       padding: 12px 24px;
-      font-size: 1.1em;
+      font-size: 1.05em;
       border: none;
-      border-radius: 5px;
-      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      background-color: rgba(255, 255, 255, 0.14);
       color: #fff;
       cursor: pointer;
-      transition: background-color 0.3s;
+      transition: background-color 0.3s, transform 0.25s;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.3);
     }
-    .back-btn:hover {
-      background-color: rgba(255, 255, 255, 0.3);
-    }
-    /* Modal Styles */
+    .back-btn:hover { background-color: rgba(255, 255, 255, 0.25); transform: translateY(-3px); }
     .modal {
       display: none;
       position: fixed;
@@ -147,26 +200,19 @@
       justify-content: center;
       animation: fadeIn 0.5s ease;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
     .modal-content {
       max-width: 90%;
       max-height: 80%;
-      border-radius: 10px;
+      border-radius: 12px;
       animation: zoomIn 0.5s ease;
       position: relative;
+      border: 1px solid rgba(255,255,255,0.18);
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.55);
     }
-    @keyframes zoomIn {
-      from { transform: scale(0.8); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .modal-content img {
-      width: 100%;
-      height: auto;
-      border-radius: 10px;
-    }
+    @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal-content img { width: 100%; height: auto; display: block; }
     .modal-close {
       position: absolute;
       top: 10px;
@@ -175,29 +221,66 @@
       color: #fff;
       cursor: pointer;
       transition: color 0.3s;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.4);
     }
-    .modal-close:hover {
-      color: var(--bg-pink);
-    }
+    .modal-close:hover { color: var(--bg-pink); }
     footer {
-      margin-top: 40px;
+      margin: 28px 0 24px;
       font-size: 1.5em;
       font-family: var(--font-secondary);
-      padding-bottom: 20px;
+      color: #ffe6f4;
     }
-    footer p {
-      color: #fff;
+    .heart-trail span {
+      position: fixed;
+      width: 16px;
+      height: 16px;
+      background: var(--bg-pink);
+      transform: rotate(45deg);
+      pointer-events: none;
+      animation: ascend 12s linear infinite;
+      opacity: 0.75;
+      border-radius: 4px;
+    }
+    .heart-trail span::before,
+    .heart-trail span::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--bg-pink);
+      border-radius: 50%;
+    }
+    .heart-trail span::before { top: -8px; left: 0; }
+    .heart-trail span::after { left: -8px; top: 0; }
+    @keyframes ascend {
+      0% { transform: translateY(100vh) rotate(45deg) scale(0.5); }
+      50% { transform: translateY(40vh) rotate(60deg) scale(1.05); }
+      100% { transform: translateY(-10vh) rotate(70deg) scale(0.8); opacity: 0; }
+    }
+    @media (max-width: 720px) {
+      .gallery { padding: 18px; }
+      .hero-card { grid-template-columns: 1fr; text-align: left; }
+      .hero-card .title { text-align: left; }
     }
   </style>
 </head>
 <body>
+  <div class="floating-decor" aria-hidden="true"></div>
+  <div class="heart-trail" aria-hidden="true"></div>
   <header>
     <h1>Our Memories</h1>
+    <p>The moments that made us, captured in photos, videos, and all my love.</p>
   </header>
-  
-  <!-- Image Gallery Section -->
+
+  <section class="hero-card">
+    <div>
+      <div class="title">A love story in frames</div>
+      <p class="blurb">Every smile, every sunset, every laugh we shared is here. Dive in, tap to expand, and feel our journey bloom with floating hearts around us.</p>
+    </div>
+    <button class="cta" onclick="goBack()">Back to the big question</button>
+  </section>
+
   <section class="gallery">
-    <!-- Replace these src values with your actual image filenames -->
     <img src="photo7.jpg" alt="Memory 1" onclick="openModal(this)">
     <img src="photo2.jpeg" alt="Memory 2" onclick="openModal(this)">
     <img src="photo3.jpeg" alt="Memory 3" onclick="openModal(this)">
@@ -208,10 +291,10 @@
     <img src="photo8.jpg" alt="Memory 8" onclick="openModal(this)">
     <img src="photo9.jpg" alt="Memory 9" onclick="openModal(this)">
   </section>
-  
-  <!-- Video Gallery Section -->
+
   <section class="video-gallery">
     <h2>Our Special Moments</h2>
+    <p>Turn up the volume and relive the laughter, adventures, and quiet nights.</p>
     <div class="video-grid">
       <div class="video-card">
         <video controls>
@@ -251,51 +334,57 @@
       </div>
     </div>
   </section>
-  
-  <!-- Back Button -->
+
   <button class="back-btn" onclick="goBack()">Back</button>
-  
-  <!-- Modal for Enlarged Image -->
+
   <div id="modal" class="modal" onclick="closeModal(event)">
     <span class="modal-close" onclick="closeModal(event)">&times;</span>
     <div class="modal-content">
       <img id="modal-img" src="" alt="Expanded Memory">
     </div>
   </div>
-  
-  <footer>
-    <p>I love you</p>
-  </footer>
-  
-  <!-- Fading Black Overlay at the End -->
-  <div class="fade-overlay"></div>
-  
+
+  <footer>I love you</footer>
+
   <script>
-    // Open modal with clicked image
     function openModal(imgElement) {
       const modal = document.getElementById('modal');
       const modalImg = document.getElementById('modal-img');
       modal.style.display = 'flex';
       modalImg.src = imgElement.src;
     }
-    // Close modal when clicking on background or close button
     function closeModal(e) {
       if (e.target.classList.contains('modal') || e.target.classList.contains('modal-close')) {
         document.getElementById('modal').style.display = 'none';
       }
     }
-    // Back button functionality
     function goBack() {
       window.history.back();
     }
-    // Set full volume for all videos
-    document.addEventListener("DOMContentLoaded", function() {
+    document.addEventListener('DOMContentLoaded', function() {
       document.querySelectorAll('video').forEach(video => {
         video.volume = 1.0;
-        // Ensure the video is not muted
         video.muted = false;
       });
+      spawnHearts();
     });
+    function createHeart(delay, left, duration) {
+      const heart = document.createElement('span');
+      heart.style.left = left + 'vw';
+      heart.style.animationDelay = delay + 's';
+      heart.style.animationDuration = duration + 's';
+      heart.style.background = `hsl(${330 + Math.random() * 30 - 15}, 100%, 70%)`;
+      return heart;
+    }
+    function spawnHearts() {
+      const trail = document.querySelector('.heart-trail');
+      for (let i = 0; i < 26; i++) {
+        const delay = Math.random() * 8;
+        const left = Math.random() * 100;
+        const duration = 8 + Math.random() * 8;
+        trail.appendChild(createHeart(delay, left, duration));
+      }
+    }
   </script>
 </body>
 </html>
